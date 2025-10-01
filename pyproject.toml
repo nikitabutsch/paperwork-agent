@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paperwork-agent"
+version = "0.1.0"
+description = "Local paperwork processing CLI for indexing, OCR, and document summarization."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{name = "Nikita Butsch"}]
+dependencies = [
+  "openai>=1.50.0",
+  "langgraph>=0.2.40",
+  "python-dotenv>=1.0.1",
+  "PyYAML>=6.0.2"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4.2"]
+
+[project.scripts]
+paperwork = "paperwork.__main__:cli"
+
+[tool.setuptools.packages.find]
+include = ["paperwork"]
