@@ -1,5 +1,5 @@
 # paperwork-agent
-
+## Example usage:
 ```bash
 $ paperwork research "What is my tax number?"
 Researching: 'What is my tax number?'...
