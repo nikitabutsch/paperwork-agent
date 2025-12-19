@@ -34,7 +34,7 @@ def test_update_pipeline_stub_fallback(tmp_path, monkeypatch):
 
     derived_dir = repo_root / "derived"
 
-    monkeypatch.setattr("paperwork.cli.build_summary", _raise_build_summary)
+    monkeypatch.setattr("paperwork.update_pipeline.build_summary", _raise_build_summary)
     monkeypatch.setenv("PAPERWORK_FORCE_ALL", "1")
     monkeypatch.setenv("PAPERWORK_PRIVACY", "off")
 
@@ -63,7 +63,7 @@ def test_update_pipeline_stub_fallback(tmp_path, monkeypatch):
     assert any(evt["event"] == "processed" for evt in events)
 
     # Second run without changes should short-circuit, keeping existing outputs intact
-    monkeypatch.setattr("paperwork.cli.build_summary", _raise_build_summary)
+    monkeypatch.setattr("paperwork.update_pipeline.build_summary", _raise_build_summary)
     update(str(repo_root), None)
     post_events = events_path.read_text(encoding="utf-8").splitlines()
     assert post_events

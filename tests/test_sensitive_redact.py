@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from paperwork.sensitive import SafeError, redact
+from paperwork.security import SafeError, redact
 
 
 def _safe_payload(facts):
@@ -36,27 +36,32 @@ def test_redact_replaces_safe_values_and_reports_details():
 
     redacted, applied, details = redact(text, safe, suppressors)
 
-    assert "[IBAN_HOME_PLACEHOLDER]" in redacted
+    assert "[IBAN_HOME]" in redacted
     assert "DE99 1234" not in redacted
     assert "safe:iban_home" in applied
-    assert any(d["tag"] == "safe:iban_home" and d["placeholder"] == "[IBAN_HOME_PLACEHOLDER]" for d in details)
+    assert any(d["tag"] == "safe:iban_home" and d["placeholder"] == "[IBAN_HOME]" for d in details)
 
 
 def test_redact_applies_generic_masks_and_optional_name():
     safe = _safe_payload([])
     suppressors = {
         "mask_types": {"emails": True, "phones": False, "ibans": True, "tax_ids": True, "addresses": False},
-        "mask_names": ["Nikita Butsch"],
+        "mask_names": ["John Doe"],
         "domains_to_mask": ["example.org"],
         "custom_regex": [r"\bSECRET-\d+\b"],
     }
-    text = "Contact Nikita Butsch via user@example.com from example.org. REF SECRET-1234. Call +49 123 4567."
+    text = "Contact John Doe via user@example.com from example.org. REF SECRET-1234. Call +49 123 4567."
+    
+    redacted, applied, details = redact(text, safe, suppressors)
+    
+    # Names, emails, phones should be masked
+    assert "John Doe" not in redacted
 
     redacted, applied, details = redact(text, safe, suppressors)
 
     assert "[EMAIL_PLACEHOLDER]" in redacted
     assert "user@example.com" not in redacted
-    assert "Nikita Butsch" not in redacted
+    assert "Max Mustermann" not in redacted
     assert "+49 123 4567" in redacted  # phones disabled
     assert "SECRET-1234" not in redacted
     assert any(tag.startswith("generic:") for tag in applied if tag.startswith("generic"))

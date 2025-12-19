@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from paperwork.sensitive import (
+from paperwork.security import (
     SafeError,
     add_sources,
     add_variants,

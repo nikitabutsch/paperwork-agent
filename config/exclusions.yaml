@@ -1,0 +1,7 @@
+# paperwork exclusion rules
+# Last update 2025-10-01T12:08:58.924088+00:00 UTC - nl request: In bafoeg folder exclude all the jan subdirectories of the year directories. Also exclude the whole 'sonstige' folder.
+rules:
+- path_glob: archive/**
+  description: Exclude all documents in the archive folder
+- path_glob: temp/**
+  description: Exclude temporary files

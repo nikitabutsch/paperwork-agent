@@ -1,0 +1,6 @@
+mask_types:
+  emails: false
+  phones: false
+  ibans: true
+  tax_ids: false
+  addresses: false

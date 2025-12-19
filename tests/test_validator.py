@@ -3,7 +3,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from paperwork.summaries_llm import validate_summary_envelope
+from paperwork.summary import validate_summary_envelope
 
 
 def test_validate_minimal_envelope():

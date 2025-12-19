@@ -9,7 +9,7 @@ Rules:
   - issuer (string|null)
   - recipient_name (string|null)
   - detected_language (string|null)
-- "notes": plain-language gist of the document, ≤3 sentences.
+- "notes": plain-language gist of the document (in the document's language), ≤3 sentences.
 - "dynamic": up to 12 items. Prefer fewer items with stronger evidence. Each item must be an object with keys:
   - key: snake_case ascii
   - value: string|number|boolean|null
@@ -38,10 +38,10 @@ Example output:
     "effective_period": { "from": "2024-06-01", "to": "2025-06-01" },
     "document_type": "insurance_policy",
     "issuer": "AOK",
-    "recipient_name": "Nikita Butsch",
+    "recipient_name": "Max Mustermann",
     "detected_language": "de"
   },
-  "notes": "Insurance policy letter confirming health coverage for 2024/2025. Issued by AOK to Nikita Butsch.",
+  "notes": "Insurance policy letter confirming health coverage for 2024/2025. Issued by AOK to Max Mustermann.",
   "dynamic": [
     {
       "key": "policy_number",

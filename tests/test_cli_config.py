@@ -7,14 +7,14 @@ import pytest
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from paperwork.cli import _parse_update_flags
-from paperwork.sensitive import load_suppressors
+from paperwork.security import load_suppressors
 
 
 def test_parse_update_flags_defaults(monkeypatch):
     monkeypatch.delenv("PAPERWORK_FORCE_ALL", raising=False)
     monkeypatch.delenv("PAPERWORK_PRIVACY", raising=False)
     flags = _parse_update_flags(None)
-    assert flags == {"reprocess_all": False, "privacy": True}
+    assert flags == {"reprocess_all": False, "privacy": True, "file_filter": None}
 
 
 def test_parse_update_flags_env_overrides(monkeypatch):
@@ -29,7 +29,7 @@ def test_parse_update_flags_cli_options(monkeypatch):
     monkeypatch.delenv("PAPERWORK_FORCE_ALL", raising=False)
     monkeypatch.delenv("PAPERWORK_PRIVACY", raising=False)
     flags = _parse_update_flags(["--privacy", "off", "--all"])
-    assert flags == {"reprocess_all": True, "privacy": False}
+    assert flags == {"reprocess_all": True, "privacy": False, "file_filter": None}
 
 
 def test_parse_update_flags_invalid_option():

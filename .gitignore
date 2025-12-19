@@ -17,9 +17,7 @@ paperwork_agent.egg-info/
 # Generated outputs
 derived/
 
-# Local configuration and data (do not commit personal info)
-config.json
-config/
+# Local data (do not commit personal info)
 data/
 
 # OS files

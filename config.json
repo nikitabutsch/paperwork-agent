@@ -1,0 +1,6 @@
+{
+  "data_dir": "data",
+  "derived_dir": "derived",
+  "ocr_provider": "ocrmypdf",
+  "text_provider": "pdftotext"
+}
